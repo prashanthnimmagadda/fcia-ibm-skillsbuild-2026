@@ -40,21 +40,18 @@
 ## Step 3 — Document Ingestion Agent (Agent 1 of 4)
 
 1. In the left navigation, click **Prompt Lab**
-2. Open the session **FCIA-DocumentIngestionAgent-Session1**
-3. Confirm the model shown is `granite-4-h-small`
-4. In the chat input, paste the following Marcus Rivera profile:
+2. Open the session **FCIA-DocumentIngestionAgent-Session1** (URL in Quick Reference below)
+3. Click **Edit** to enter input mode
+4. Confirm the model shown is `granite-4-h-small`
+5. In the chat input, paste the following Marcus Rivera profile **as a single block** — do NOT press Enter between lines or the chat will send prematurely:
 
 ```
-Applicant: Marcus Rivera | Case ID: FCIA-2026-MR002
-Income sources: Uber (primary), Upwork (secondary)
-Monthly income (last 6 months): $3,200 | $3,100 | $2,950 | $3,400 | $3,150 | $3,050
-Recurring payments: Rent $850/mo (24 months on-time), phone $65/mo, utilities $120/mo
-Missed payments: 0
-Document quality: Bank statement OCR confidence 0.91, Uber export confidence 0.95
-Alternative data sources: 4 (bank statements, Uber earnings, utility bills, rent records)
+Applicant: Marcus Rivera | Case ID: FCIA-2026-MR002 | Income sources: Uber (primary), Upwork (secondary) | Monthly income (last 6 months): $3,200 | $3,100 | $2,950 | $3,400 | $3,150 | $3,050 | Recurring payments: Rent $850/mo (24 months on-time), phone $65/mo, utilities $120/mo | Missed payments: 0 | Document quality: Bank statement OCR confidence 0.91, Uber export confidence 0.95 | Alternative data sources: 4 (bank statements, Uber earnings, utility bills, rent records)
 ```
 
-5. Click **Send** and wait for the response
+> ⚠️ **Input tip:** Prompt Lab sends on Enter. Paste the single-line version above and click the blue **Send** button — do not press Enter to send.
+
+6. Click the blue **Send** button and wait for the response
 6. Confirm the output contains:
    - `income_stability: "stable"` (or similar)
    - `cv` (coefficient of variation) below 0.30
@@ -67,20 +64,25 @@ Alternative data sources: 4 (bank statements, Uber earnings, utility bills, rent
 
 ## Step 4 — Eligibility Reasoning Agent with RAG (Agent 2 of 4)
 
-1. Open the session **FCIA-EligibilityReasoningAgent-Session1**
-2. Confirm the RAG grounding chip **FCIA-PolicyCorpus-Ve...** is visible at the bottom of the chat input (looks like a small tag/chip with the vector index name)
-   - If the chip is not visible: click the stacked-papers icon at the bottom-left of the chat input → select **FCIA-PolicyCorpus-Ve...** from the dropdown → it attaches as a chip
-3. Copy the Document Ingestion Agent's structured output from Step 3
-4. Paste it into the chat and click **Send**
-5. Confirm the response contains:
+> ⚠️ **CRITICAL — Do this before you type anything:**
+> The RAG vector index uses a time-limited auth token. If the session has been idle, the token will have expired. **Refresh the Eligibility Reasoning Agent page before sending any input** (F5 or Cmd+R). The RAG chip stays attached after refresh. If you skip this and send input first, you will get `{"error":{"message":"\"Unauthorized host\""}}` as the response instead of an eligibility decision. The fix is the same — refresh the page — but it's cleaner to do it proactively.
+
+1. Open the session **FCIA-EligibilityReasoningAgent-Session1** (URL in Quick Reference below)
+2. **Refresh the page** (F5 / Cmd+R) before interacting
+3. Click **Edit** to enter input mode
+4. Confirm the RAG grounding chip **FCIA-PolicyCorpus-Ve...** is visible at the bottom of the chat input (looks like a small tag/chip with the vector index name)
+   - If the chip is not visible after refresh: click the stacked-papers icon at the bottom-left of the chat input → select **FCIA-PolicyCorpus-Ve...** from the dropdown → it attaches as a chip
+5. Copy the Document Ingestion Agent's structured output from Step 3
+6. Paste it into the chat and click **Send**
+7. Confirm the response contains:
    - `recommendation: APPROVE` (or CONDITIONAL_APPROVE or DECLINE)
-   - `confidence: 0.85` (or similar value ≥ 0.72 for this case)
+   - `confidence: 0.92` (or similar value ≥ 0.72 for this case)
    - `hitl_required: false`
    - `eligibility_score: 100/100`
-   - `dti: 10.39%`
+   - `dti: 10.72%`
    - Policy citations referencing FCIA_Policy_Corpus.txt
 
-> **What to say:** "Agent 2 applied 7 ECOA policy rules from our vector index to Marcus's profile. Confidence 0.85 — above the 0.72 HITL threshold — so this case qualifies for autonomous approval. The DTI is 10.39%, well within limits."
+> **What to say:** "Agent 2 applied ECOA policy rules from our vector index to Marcus's profile. Confidence 0.92 — well above the 0.72 HITL threshold — so this case qualifies for autonomous approval. DTI is 10.72%, well within limits."
 
 > **Key demo moment:** Point to the policy source citation. "The AI didn't make this up — it retrieved these rules from our ECOA policy corpus and applied them explicitly."
 
@@ -143,7 +145,7 @@ After completing all steps, summarize:
 
 - **4 agents** deployed on IBM watsonx.ai Prompt Lab
 - **1 RAG vector index** grounding every eligibility decision on ECOA-compliant policy
-- **Live test result:** Marcus Rivera → APPROVE, confidence 0.85, DTI 10.39%, 0 missed payments, no HITL required
+- **Live test result:** Marcus Rivera → APPROVE, confidence 0.92, DTI 10.72%, 0 missed payments, no HITL required
 - **HITL demo:** Sofia Rodriguez → confidence 0.61 → escalated to Sandra with structured brief
 - **Audit trail** generated for every routing decision
 - **No Python. No local setup. 100% IBM Cloud portal.**
@@ -152,12 +154,14 @@ After completing all steps, summarize:
 
 ## Quick Reference: Session URLs
 
-| Session | URL |
-|---|---|
-| Eligibility Reasoning Agent | https://dataplatform.cloud.ibm.com/wx/prompts/sessions/7d62a635-a3df-4e0b-99ac-17b98c454e8e?project_id=f4f86cdc-64d1-4373-ac72-d7233f0721e3&context=wx |
-| Project (Prashanth's sandbox) | https://dataplatform.cloud.ibm.com/projects/f4f86cdc-64d1-4373-ac72-d7233f0721e3 |
-| Vector Indexes | https://dataplatform.cloud.ibm.com/wx/home → Vector Indexes |
+| Agent | Session | URL |
+|---|---|---|
+| Agent 1 | Document Ingestion | https://dataplatform.cloud.ibm.com/wx/prompts/sessions/019dd076-1776-71b5-8745-f35e33f86628?project_id=f4f86cdc-64d1-4373-ac72-d7233f0721e3&context=wx |
+| Agent 2 | Eligibility Reasoning (RAG) | https://dataplatform.cloud.ibm.com/wx/prompts/sessions/7d62a635-a3df-4e0b-99ac-17b98c454e8e?project_id=f4f86cdc-64d1-4373-ac72-d7233f0721e3&context=wx |
+| Agent 3 | Orchestrator | https://dataplatform.cloud.ibm.com/wx/prompts/sessions/019dd077-e019-728b-b6b7-b6a071c65c30?project_id=f4f86cdc-64d1-4373-ac72-d7233f0721e3&context=wx |
+| Agent 4 | Underwriter Support | https://dataplatform.cloud.ibm.com/wx/prompts/sessions/f6b0711f-c5a4-4615-aabe-c3802490bd13?project_id=f4f86cdc-64d1-4373-ac72-d7233f0721e3&context=wx |
+| — | Project (Prashanth's sandbox) | https://dataplatform.cloud.ibm.com/projects/f4f86cdc-64d1-4373-ac72-d7233f0721e3 |
 
 ---
 
-*IBM watsonx.ai | Account 3131403-watsonx | Project: Prashanth's sandbox | Verified April 27, 2026*
+*IBM watsonx.ai | Account 3131403-watsonx | Project: Prashanth's sandbox | Live demo verified April 29, 2026*
