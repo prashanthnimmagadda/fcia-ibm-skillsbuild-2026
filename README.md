@@ -88,7 +88,7 @@ APPROVED           HITL Escalation
 |---|---|
 | Agent 1 output | income_cv: 0.05, doc_quality_score: 0.93, income_stability: stable |
 | Agent 2 output | APPROVE, confidence: 0.92, eligibility: 100, DTI: 10.72% |
-| Agent 3 output | AUTONOMOUS_APPROVAL, hitl_flags: [], audit trail generated |
+| Agent 3 output | routing_decision: APPROVE, hitl_flags: [], final_status: Approved, audit trail generated |
 | Policy source | FCIA_Policy_Corpus.txt (via RAG retrieval) |
 
 **Case FCIA-2026-SR003 — Sofia Rodriguez (HITL path)**

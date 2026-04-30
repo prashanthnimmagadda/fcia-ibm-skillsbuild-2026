@@ -41,15 +41,16 @@ Every routing decision must include a complete audit trail. This is required for
 ```json
 {
   "case_id": "FCIA-2026-MR002",
-  "routing_decision": "AUTONOMOUS_APPROVAL",
+  "routing_decision": "APPROVE",
   "confidence": 0.92,
   "hitl_flags": [],
   "final_status": "Approved",
   "assigned_reviewer": null,
+  "explanation": "The case was automatically approved based on the high confidence score, absence of HITL flags, and high document quality.",
   "audit_trail": {
     "case_id": "FCIA-2026-MR002",
-    "timestamp": "2026-04-29T14:23:11Z",
-    "routing_decision": "AUTONOMOUS_APPROVAL",
+    "timestamp": "2026-04-30T15:10:00Z",
+    "routing_decision": "APPROVE",
     "confidence": 0.92,
     "hitl_flags": [],
     "final_status": "Approved"
