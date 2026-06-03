@@ -4,6 +4,10 @@
 
 A 4-agent AI system that gives credit-invisible Americans a fair hearing based on what they actually do with money, not a FICO score.
 
+> **Competition Result: 18.2 / 20 — Strong Finalist**
+> Perfect scores (5/5) on Completeness & Feasibility and Effectiveness & Efficiency.
+> Jury feedback: *"a highly feasible, innovative, and well-designed multi-agent credit assessment solution."*
+
 ---
 
 ## The Problem
@@ -88,7 +92,7 @@ APPROVED           HITL Escalation
 |---|---|
 | Agent 1 output | income_cv: 0.05, doc_quality_score: 0.93, income_stability: stable |
 | Agent 2 output | APPROVE, confidence: 0.92, eligibility: 100, DTI: 10.72% |
-| Agent 3 output | routing_decision: APPROVE, hitl_flags: [], final_status: Approved, audit trail generated |
+| Agent 3 output | routing_decision: AUTONOMOUS_APPROVAL, hitl_flags: [], final_status: Approved, audit trail generated |
 | Policy source | FCIA_Policy_Corpus.txt (via RAG retrieval) |
 
 **Case FCIA-2026-SR003 — Sofia Rodriguez (HITL path)**
